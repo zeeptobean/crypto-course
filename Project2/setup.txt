@@ -1,0 +1,62 @@
+Windows 11 / Ubuntu / Debian / WSL
+Go >= 1.23 (go.mod: go 1.26.0)
+
+- Win:
+    winget install GoLang.Go
+
+- ubuntu:
+    curl -fsSL https://go.dev/dl/go1.26.0.linux-amd64.tar.gz -o /tmp/go.tar.gz
+    sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf /tmp/go.tar.gz
+    export PATH="/usr/local/go/bin:$PATH"
+
+- Setup:
+    cd project_02_source
+    go mod download
+    go build -o bin/secnote-server ./cmd/server
+    go build -o bin/secnote ./cmd/client
+- Server (Terminal 1):
+    ./bin/secnote-server --addr 127.0.0.1:8080 --data-dir ./demo_server --cleanup-interval 5s
+
+- Client (Terminal 2):
+    1 Register + login >=8 len
+    ./bin/secnote --home ./demo_alice register -u alice   -p "..."
+    ./bin/secnote --home ./demo_bob   register -u bob     -p "..."
+    ./bin/secnote --home ./demo_mal   register -u mallory -p "..."
+    ./bin/secnote --home ./demo_alice login    -u alice   -p "" -> wrong pass check
+    ./bin/secnote --home ./demo_alice login    -u alice   -p ""
+    ./bin/secnote --home ./demo_bob   login    -u bob     -p ""
+    ./bin/secnote --home ./demo_mal   login    -u mallory -p ""
+    ./bin/secnote --home ./demo_alice whoami
+
+    2. Encrypt (AES-256-GCM) & upload -> list -> download 
+    ./bin/secnote --home ./demo_alice upload -f ../project_02_test/samples/secret.txt --title "..."
+    ./bin/secnote --home ./demo_alice upload -f ../project_02_test/samples/spec.pdf   --title "..."
+    ./bin/secnote --home ./demo_alice list
+    NID="<note id>"
+    ./bin/secnote --home ./demo_alice download --note "$NID" -o ./out_alice.txt
+    ./bin/secnote --home ./demo_bob   download --note "$NID" -o ./out_stolen.txt
+
+    3. Share URL #key
+    ./bin/secnote --home ./demo_alice share-url --note "$NID" --ttl 5s --max-views 2
+    URL1="<URL key>"
+    ./bin/secnote --home ./demo_guest access --url "$URL1" -o ./out_guest.txt
+    sleep 6
+    ./bin/secnote --home ./demo_guest access --url "$URL1" -o ./out_expired.txt
+
+    4. Share E2EE X25519 + HKDF-SHA256 
+    ./bin/secnote --home ./demo_alice share-e2e --note "$NID" --to bob --ttl 5m --max-views 1
+    E2E_URL="<E2EE_URL>"
+    ./bin/secnote --home ./demo_mal access --url "$E2E_URL" -o ./out_mal.txt
+    ./bin/secnote --home ./demo_bob access --url "$E2E_URL" -o ./out_bob.txt
+    ./bin/secnote --home ./demo_bob access --url "$E2E_URL" -o ./out_bob2.txt
+
+    # 5. Unshare, delete, logout
+    ./bin/sicknote --home ./demo_alice share-url --note "$NID" --ttl 1h
+    SID="<share id>"
+    ./bin/secnote --home ./demo_alice unshare --share "$SID"
+    ./bin/secnote --home ./demo_alice delete  --note "$NID"
+    ./bin/secnote --home ./demo_alice logout
+    ./bin/secnote --home ./demo_alice list
+
+clear
+    rm -rf ./demo_* ./out_*.txt
