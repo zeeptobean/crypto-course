@@ -28,7 +28,7 @@
 			"args": [
 				"-fdiagnostics-color=always",
 				"-std=c++11",
-				"-O3", "-march=native",
+				"-O2", "-march=native",
 				"${file}",
 				"-o",
 				"${fileDirname}\\${fileBasenameNoExtension}.exe"

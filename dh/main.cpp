@@ -144,8 +144,8 @@ int main() {
     size_t bit_length = 512;
 
     // Generate a safe prime number might take too long, using a pre-generated number
-    uint512_t p = generate_safe_prime(prng, bit_length);
-    // uint512_t p = from_string_uint512("0xbe94ec64421e7b536b7a8c7903fe1f30e0c3898579df27b6a0cb52d6f036bc1342433ebcc12a1af11655c39827494b838a29ca8d33e6e1544203f7f58fb34497");
+    // uint512_t p = generate_safe_prime(prng, bit_length);
+    uint512_t p = uint512_t("0xbe94ec64421e7b536b7a8c7903fe1f30e0c3898579df27b6a0cb52d6f036bc1342433ebcc12a1af11655c39827494b838a29ca8d33e6e1544203f7f58fb34497");
     
     uint512_t g = generate_generator(prng, p);
     // uint512_t g = 2;

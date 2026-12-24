@@ -106,7 +106,7 @@ class UBigInt2 {
                 throw std::invalid_argument("UBigInt2::from_string(): Binary number too large");
             }
             for(size_t i = start; i < s.length(); i++) {
-                result = shift_left_uint512(result, 1);
+                result.shift_left(1);
                 if (s[i] == '1') {
                     result.v[0] |= 1ULL;
                 }
@@ -131,7 +131,7 @@ class UBigInt2 {
                 else if (c >= 'A' && c <= 'F') val = c - 'A' + 10;
                 else throw std::invalid_argument("UBigInt2::from_string(): Invalid character in input string");
                 
-                result = shift_left_uint512(result, 4);
+                result.shift_left(4);
                 result.v[0] |= val;
             }
         } 
@@ -366,14 +366,19 @@ class UBigInt2 {
     }
 
     UBigInt2<L>& mul_mod(const UBigInt2<L>& rhs, const UBigInt2<L>& m) {
+        UBigInt2<L> rhs_copy = rhs;
         UBigInt2<L> result;
+
         mod(m);
+        rhs_copy.mod(m);
+
         for(size_t i = 0; i < L * 64; i++) {
-            if(rhs.get_bit(i)) {
+            if(rhs_copy.get_bit(i)) {
                 result.add_mod(*this, m);
             }
             add_mod(*this, m);
         }
+
         *this = result;
         return *this;
     }
@@ -538,7 +543,7 @@ class UBigInt2 {
     }
 };
 
-using uint512_t = UBigInt2<8>;
-using uint1024_t = UBigInt2<16>;
+// using uint512_t = UBigInt2<8>;
+// using uint1024_t = UBigInt2<16>;
 
 #endif
