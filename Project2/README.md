@@ -31,6 +31,16 @@ python project_02_test/test_e2e.py
 
 The script runs the Go unit and integration tests, builds the client and server, then runs the CLI end-to-end checks. 
 
+## Run the Transport and Sharing Benchmarks
+
+From the `Project2/project_02_source` directory, run:
+
+```bash
+go test -run '^$' -bench 'Benchmark(Transport|Share)_' -benchmem ./internal/crypto
+```
+
+`-run '^$'` skips tests, while `-bench` selects the transport and sharing benchmarks. `-benchmem` reports memory allocated per operation (`B/op`) and allocations per operation (`allocs/op`) alongside execution time (`ns/op`). The benchmarks compare Base64 JSON with a raw-binary buffer copy, and full-file re-encryption with wrapping the small data-encryption key (DEK). They are local microbenchmarks, not end-to-end network measurements; results vary by machine and Go version.
+
 ## Run the Server
 
 In one terminal, from `Project2/project_02_source`:
