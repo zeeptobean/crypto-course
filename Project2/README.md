@@ -6,23 +6,7 @@ SecNote is a Go client/server demo for encrypted note storage and sharing. Notes
 
 - Windows 11, Ubuntu/Debian, or WSL
 - Go 1.26.0 or later
-
-### Install Go
-
-**Windows:**
-
-```powershell
-winget install GoLang.Go
-```
-
-**Ubuntu/Debian or WSL:**
-
-```bash
-curl -fsSL https://go.dev/dl/go1.26.0.linux-amd64.tar.gz -o /tmp/go.tar.gz
-sudo rm -rf /usr/local/go
-sudo tar -C /usr/local -xzf /tmp/go.tar.gz
-export PATH="/usr/local/go/bin:$PATH"
-```
+- Python 3.8 or later to run the automated test suite
 
 ## Build
 
@@ -35,7 +19,17 @@ go build -o bin/secnote-server ./cmd/server
 go build -o bin/secnote ./cmd/client
 ```
 
-On Windows PowerShell, use the same commands.
+On Windows, use the same commands but the output binary are `secnote-server.exe` and `secnote.exe`
+
+## Run the Automated Tests
+
+From the `Project2` directory, run the cross-platform end-to-end suite:
+
+```bash
+python project_02_test/test_e2e.py
+```
+
+The script runs the Go unit and integration tests, builds the client and server, then runs the CLI end-to-end checks. 
 
 ## Run the Server
 
@@ -218,7 +212,7 @@ Then replace `<share-id>`:
 ./bin/secnote --home ./demo_alice list
 ```
 
-Remove generated demo state:
+### 6. Remove generated demo state:
 
 **Linux/WSL:**
 
